@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 Health: Community Health Action Blueprint</title>
+    <style>
+        :root {
+            --primary: #2E8B57; /* SeaGreen */
+            --secondary: #FF6347; /* Tomato */
+            --accent: #4169E1; /* RoyalBlue */
+            --bg-gradient: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            --card-bg: #ffffff;
+            --font-main: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-image: var(--bg-gradient);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-top: 8px solid var(--primary);
+        }
+
+        h1 {
+            font-size: 2.8em;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 1.8em;
+            margin-top: 40px;
+            border-left: 5px solid var(--secondary);
+            padding-left: 15px;
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        /* Student Details Section */
+        .student-info-card {
+            background: #f0f9f4;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .input-group input {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: var(--font-main);
+            font-size: 1.1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 5px rgba(65, 105, 225, 0.3);
+        }
+
+        .question-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+
+        .q-header {
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #f0f0f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            font-size: 1.1em;
+        }
+
+        .option-label:hover {
+            background: #f9f9f9;
+            border-color: var(--accent);
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            accent-color: var(--primary);
+        }
+
+        .hint-box {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+            font-style: italic;
+            font-size: 0.95em;
+            border-radius: 4px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-family: var(--font-main);
+            font-size: 1.1em;
+            min-height: 80px;
+            resize: vertical;
+            margin-top: 10px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: background 0.3s;
+            font-family: var(--font-main);
+        }
+
+        .submit-btn:hover {
+            background: #247045;
+            box-shadow: 0 5px 15px rgba(36, 112, 69, 0.4);
+        }
+
+        #results-panel {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .score-badge {
+            font-size: 3em;
+            font-weight: bold;
+            color: var(--secondary);
+            margin: 20px 0;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--font-main);
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-blue { background: var(--accent); color: white; }
+        .btn-blue:hover { background: #3355b8; }
+
+        .btn-green { background: var(--primary); color: white; }
+        .btn-green:hover { background: #247045; }
+
+        @media (max-width: 600px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .student-info-card { grid-template-columns: 1fr; }
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Community Health Action Blueprint</h1>
+    <p class="intro-text">Grade 9 Bilingual Program • Unit Assessment<br>
+    Based on the 5-Step Blueprint, 4E Principles, and Health Indicators.</p>
+
+    <form id="examForm">
+        <!-- Student Details Area -->
+        <div class="student-info-card">
+            <div class="input-group">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter your full name" required>
+            </div>
+            <div class="input-group">
+                <label for="studentNumber">Student Number:</label>
+                <input type="text" id="studentNumber" placeholder="Enter your ID number" required>
+            </div>
+        </div>
+
+        <!-- Section 1 -->
+        <div id="set1-area">
+            <h2>SET 1: Multiple Choice Questions (25 Items)</h2>
+            <p style="margin-bottom: 20px;"><em>Select the best answer for each question. (40% Knowledge, 60% Analytical)</em></p>
+            <!-- MCQs Injected Here -->
+        </div>
+
+        <!-- Section 2 -->
+        <div id="set2-area">
+            <h2>SET 2: Open-Ended Questions (15 Items)</h2>
+            <p style="margin-bottom: 20px;"><em>Provide short 1-2 sentence answers. (Application & Calculation)</em></p>
+            <!-- Open Ended Injected Here -->
+        </div>
+
+        <button type="button" class="submit-btn" onclick="submitExam()">Submit Assessment</button>
+    </form>
+
+    <div id="results-panel">
+        <h2 style="border:none; margin-top:0;">Assessment Complete</h2>
+        <p>You have submitted your answers. Your Auto-Graded Score for Set 1 is:</p>
+        <div class="score-badge" id="scoreDisplay">0 / 25</div>
+        
+        <p>Please download your official documents below:</p>
+        
+        <div class="btn-group">
+            <button class="action-btn btn-blue" onclick="downloadAnswerSheet()">
+                📥 Download Answer Sheet (.doc)
+            </button>
+            <button class="action-btn btn-green" onclick="downloadGradingReport()">
+                📊 Download Grading Report (.doc)
+            </button>
+        </div>
+        <p style="margin-top:15px; font-size:0.9em; color:#666;">*The Grading Report contains the answer key and explanations.</p>
+    </div>
+</div>
+
+<script>
+/* --------------------------------------------------------------------------
+   DATA: Question Sets
+   K = Knowledge (Recall)
+   A = Analytical (Math, Logic, Application)
+-------------------------------------------------------------------------- */
+
+const mcqSet = [
+    // KNOWLEDGE (1-10)
+    {
+        q: "Q.1: In the Community Health Action Blueprint, what is the fundamental definition of 'Community Health'?",
+        options: [
+            "A. The sum of every individual's private health insurance plan.",
+            "B. The health of individuals in a specific community viewed as a single issue dependent on the environment.",
+            "C. The number of hospitals available in a city.",
+            "D. The absence of disease in children only."
+        ],
+        correct: 1, // B
+        hint: "It is not just about one person; it views the group and environment as one 'whole'."
+    },
+    {
+        q: "Q.2: Which of the following is NOT one of the '4 Es' for promoting personal health?",
+        options: [
+            "A. Ether (Air)",
+            "B. Eating (Food)",
+            "C. Economics (Money)",
+            "D. Emotion (Mental Health)"
+        ],
+        correct: 2, // C
+        hint: "The 4 Es are things you do or feel physically, not your bank account."
+    },
+    {
+        q: "Q.3: According to the 4E Principle, which factor is considered the most important because it affects body systems like blood pressure?",
+        options: [
+            "A. Exercise",
+            "B. Eating",
+            "C. Ether",
+            "D. Emotion"
+        ],
+        correct: 3, // D
+        hint: "This factor deals with your feelings and mental state."
+    },
+    {
+        q: "Q.4: What is the main purpose of the 'Observation' method in data collection?",
+        options: [
+            "A. To guess what people are thinking.",
+            "B. To rely on the observer's senses to record behaviors in a natural context.",
+            "C. To ask people structured questions on paper.",
+            "D. To test IQ levels."
+        ],
+        correct: 1, // B
+        hint: "It involves using your eyes and ears to see what is actually happening."
+    },
+    {
+        q: "Q.5: Which data collection tool is best described as 'a series of written questions to gather opinions and attitudes'?",
+        options: [
+            "A. Interview",
+            "B. Questionnaire",
+            "C. Test",
+            "D. Observation"
+        ],
+        correct: 1, // B
+        hint: "This tool is often distributed to many people to fill out by themselves."
+    },
+    {
+        q: "Q.6: In the 'Almost Happy' community case study, which problem was identified?",
+        options: [
+            "A. High crime rate only.",
+            "B. Diabetes, Polluted Water, and Accidents.",
+            "C. Lack of schools.",
+            "D. Noise pollution."
+        ],
+        correct: 1, // B
+        hint: "Think of the three specific items listed in the priority table example."
+    },
+    {
+        q: "Q.7: Which type of community problem is defined by 'lack of agricultural tools, debt, and poverty'?",
+        options: [
+            "A. Educational Problems",
+            "B. Economic Problems",
+            "C. Health Problems",
+            "D. Service Problems"
+        ],
+        correct: 1, // B
+        hint: "These issues are related to money and making a living."
+    },
+    {
+        q: "Q.8: What is the goal of the 'Health Behavior Modification Village' project?",
+        options: [
+            "A. To sell more medicine.",
+            "B. To reduce illness using simple, economical methods like exercise and organic gardens.",
+            "C. To build more large hospitals.",
+            "D. To force people to move to the city."
+        ],
+        correct: 1, // B
+        hint: "It focuses on changing how people act (behaviors) rather than expensive cures."
+    },
+    {
+        q: "Q.9: Which is a characteristic of health problems in an 'Urban' community?",
+        options: [
+            "A. Lack of doctors.",
+            "B. Soil infertility.",
+            "C. Overcrowding, air pollution, and stress-related diseases.",
+            "D. Too much open space."
+        ],
+        correct: 2, // C
+        hint: "Think of a busy city with traffic jams and tall buildings."
+    },
+    {
+        q: "Q.10: What does 'Holistic Management' mean in the context of community health?",
+        options: [
+            "A. Fixing only the physical body.",
+            "B. Managing physical, mental, social, and environmental health as a whole.",
+            "C. Managing only the hospital budget.",
+            "D. Focusing solely on genetic diseases."
+        ],
+        correct: 1, // B
+        hint: "The word 'Holistic' comes from 'Whole'—everything connected."
+    },
+
+    // ANALYTICAL / MATHEMATICAL (11-25)
+    {
+        q: "Q.11: Calculate the Priority Score: A problem has Size=3, Severity=3, Difficulty=2, Awareness=3. What is the total?",
+        options: [
+            "A. 9",
+            "B. 10",
+            "C. 11",
+            "D. 12"
+        ],
+        correct: 2, // C
+        hint: "Simply add the four numbers together: 3 + 3 + 2 + 3."
+    },
+    {
+        q: "Q.12: A community has two problems. Problem A Score: 14. Problem B Score: 9. Which problem should be solved first and why?",
+        options: [
+            "A. Problem B, because it has a lower score.",
+            "B. Problem A, because a higher score indicates higher priority.",
+            "C. Neither, wait for more data.",
+            "D. Both at the same time."
+        ],
+        correct: 1, // B
+        hint: "In prioritization, the highest number represents the most urgent issue."
+    },
+    {
+        q: "Q.13: If 'Difficulty' is scored 5 (Very Hard) and 'Awareness' is scored 1 (Low Interest), how does this affect the likelihood of solving the problem immediately?",
+        options: [
+            "A. It makes it very easy to solve.",
+            "B. It suggests the problem is urgent but might fail due to lack of resources and interest.",
+            "C. It guarantees success.",
+            "D. It changes the Severity score."
+        ],
+        correct: 1, // B
+        hint: "High difficulty means it's hard to do; low awareness means people don't care yet."
+    },
+    {
+        q: "Q.14: Analyze the Vicious Cycle: If a family suffers from 'Poverty' (Economic), how does this directly lead to 'Educational Problems'?",
+        options: [
+            "A. They have too much money to study.",
+            "B. They lack opportunities and money to advance their education.",
+            "C. Poverty makes them smarter.",
+            "D. It leads directly to infectious disease first."
+        ],
+        correct: 1, // B
+        hint: "Without money, can you afford school fees or books?"
+    },
+    {
+        q: "Q.15: In a rural village, farmers have 'Chemical poisoning from pesticides'. Which category of problem is the ROOT cause?",
+        options: [
+            "A. Educational (Lack of knowledge about safe farming).",
+            "B. Urban (Traffic congestion).",
+            "C. Genetic (Inherited).",
+            "D. Service (Too many doctors)."
+        ],
+        correct: 0, // A
+        hint: "If they knew how to use it safely, they wouldn't be poisoned. Knowledge comes from education."
+    },
+    {
+        q: "Q.16: A village has 500 people. 250 are sick with Dengue. The 'Size' score is likely:",
+        options: [
+            "A. 0 (No problem)",
+            "B. 1 (Very Small)",
+            "C. 4 or 5 (Very High)",
+            "D. 2 (Moderate)"
+        ],
+        correct: 2, // C
+        hint: "50% of the population is affected. Is that a small or large portion?"
+    },
+    {
+        q: "Q.17: You are planning a solution for an Urban community with high 'Stress'. Which '4E' principle should you focus on improving first?",
+        options: [
+            "A. Eating (More food)",
+            "B. Ether (More wind)",
+            "C. Emotion (Mental well-being)",
+            "D. Exercise (Heavy lifting)"
+        ],
+        correct: 2, // C
+        hint: "Stress is a mental state. Which E controls mental well-being?"
+    },
+    {
+        q: "Q.18: Compare: Rural areas often face 'Service Problems' (Lack of doctors). Urban areas face 'Environmental Problems' (Pollution). Why?",
+        options: [
+            "A. Rural areas have too much money; Urban areas have no cars.",
+            "B. Rural areas are far from centers/budget is low; Urban areas are dense/overcrowded.",
+            "C. Urban areas have no hospitals.",
+            "D. Rural areas have too much pollution."
+        ],
+        correct: 1, // B
+        hint: "Think about the geography: Rural is isolated, Urban is crowded."
+    },
+    {
+        q: "Q.19: A project requires villagers to exercise 30 mins, 3 times a week. If a villager only exercises 10 mins once a week, are they meeting the blueprint's standard?",
+        options: [
+            "A. Yes, any movement is enough.",
+            "B. No, the frequency and duration are insufficient for health benefits.",
+            "C. Yes, as long as they eat well.",
+            "D. No, they must exercise 5 hours a day."
+        ],
+        correct: 1, // B
+        hint: "Compare 10 mins/1x vs 30 mins/3x. It is much less."
+    },
+    {
+        q: "Q.20: If a community scores 'Accidents' as 15 and 'Diabetes' as 11, but the government only gives money for Diabetes, what is the conflict?",
+        options: [
+            "A. There is no conflict.",
+            "B. The intervention does not match the community's actual data-driven priority.",
+            "C. Diabetes is actually more important.",
+            "D. Accidents are not a health issue."
+        ],
+        correct: 1, // B
+        hint: "The data says priority #1 is Accidents, but the money is going to #2."
+    },
+    {
+        q: "Q.21: Solution Design: If 'Polluted Water' is the top priority (Score 15), which action plan is most relevant?",
+        options: [
+            "A. Distributing mental health pamphlets.",
+            "B. Improving sanitation and waste management systems.",
+            "C. Increasing the number of traffic lights.",
+            "D. Building a new library."
+        ],
+        correct: 1, // B
+        hint: "To fix dirty water, you need to fix the trash and drainage (sanitation)."
+    },
+    {
+        q: "Q.22: Calculate: Problem X (Size 2, Severity 2, Difficulty 2, Awareness 2). Problem Y (Size 4, Severity 4, Difficulty 1, Awareness 1). Which has the higher total score?",
+        options: [
+            "A. Problem X (8)",
+            "B. Problem Y (10)",
+            "C. They are equal.",
+            "D. Cannot calculate."
+        ],
+        correct: 1, // B
+        hint: "Sum X: 2+2+2+2. Sum Y: 4+4+1+1. Compare the totals."
+    },
+    {
+        q: "Q.23: Why is 'Community Independence' crucial for long-term success?",
+        options: [
+            "A. Because the government will pay for everything forever.",
+            "B. So outsiders can rule the village.",
+            "C. If the community solves its own problems, the solutions last longer and fit better.",
+            "D. Independence causes more problems."
+        ],
+        correct: 2, // C
+        hint: "What happens when the outside help leaves? The locals must know how to manage it themselves."
+    },
+    {
+        q: "Q.24: An 'Almost Happy' community member votes for 'Polluted Water' even though 'Accidents' kills more people. Which scoring criteria helps correct this bias?",
+        options: [
+            "A. Awareness (Opinion)",
+            "B. Severity (Death rates)",
+            "C. Difficulty",
+            "D. Size"
+        ],
+        correct: 1, // B
+        hint: "Votes are opinions. Data on death rates is a fact measured by 'Severity'."
+    },
+    {
+        q: "Q.25: If you implement a 'Birth Control' program, which community problem are you primarily trying to prevent in the long run?",
+        options: [
+            "A. Traffic jams.",
+            "B. Overpopulation leading to limited resources and housing.",
+            "C. Soil erosion.",
+            "D. Lack of exercise."
+        ],
+        correct: 1, // B
+        hint: "Birth control manages population growth. Too many people = overcrowding."
+    }
+];
+
+const openSet = [
+    // KNOWLEDGE
+    { q: "Q.1: List the '4 Es' of the 4E Principle.", hint: "They start with E. Air, Food, Movement, Mind." },
+    { q: "Q.2: Define 'Community Health' in one sentence.", hint: "Think about the health of the group and the environment combined." },
+    { q: "Q.3: What are the four criteria used to score health problems?", hint: "S___, S___, D___, A___." },
+    { q: "Q.4: Name the three types of problems in the 'Vicious Cycle'.", hint: "Health, Ec___, Ed___." },
+    { q: "Q.5: What is the main health risk in 'Urban' communities regarding air?", hint: "Starts with P. Cars create it." },
+    { q: "Q.6: Name one method of data collection.", hint: "Looking, Talking, or Testing." },
+    
+    // ANALYTICAL / MATH
+    { q: "Q.7: Problem A has scores: Size=4, Severity=4, Difficulty=3, Awareness=4. Calculate the Total Score.", hint: "Add the numbers: 4+4+3+4." },
+    { q: "Q.8: Problem B has scores: Size=2, Severity=2, Difficulty=5, Awareness=1. Calculate the Total Score.", hint: "Add the numbers: 2+2+5+1." },
+    { q: "Q.9: Based on Q7 and Q8, which problem is the priority? (A or B)", hint: "Compare 15 vs 10." },
+    { q: "Q.10: Explain in one sentence why 'Economic Problems' (Poverty) can lead to 'Health Problems'.", hint: "If you have no money, can you buy good food or see a doctor?" },
+    { q: "Q.11: If a community has high 'Difficulty' in solving a problem (Score 5), what does this mean for the solution plan?", hint: "It means they lack resources/budget/time, so the plan will be hard to execute." },
+    { q: "Q.12: Suggest one solution for a rural community with 'Poor Water Resources'.", hint: "Think about water storage or organic gardening requirements." },
+    { q: "Q.13: Why is 'Emotion' considered the most important factor in the 4E principle?", hint: "How does stress affect the physical body?" },
+    { q: "Q.14: In the 'Almost Happy' community, Accidents scored 15. If Severity dropped to 1, what would the new score be? (Old Severity was 4).", hint: "15 minus 4 plus 1." },
+    { q: "Q.15: Create a slogan for the 'Health Behavior Modification Village'.", hint: "Use words like 'Change', 'Health', 'Community', 'Together'." }
+];
+
+const modelAnswersOpen = [
+    "Ether, Eating, Exercise, Emotion.",
+    "Health of individuals in a community viewed as a single issue dependent on the environment.",
+    "Size, Severity, Difficulty, Awareness.",
+    "Health, Economic, Educational.",
+    "Air Pollution.",
+    "Observation / Interview / Questionnaire / Test.",
+    "15",
+    "10",
+    "Problem A (15 > 10).",
+    "Poverty prevents people from buying nutritious food or accessing medical care, leading to illness.",
+    "It means the solution requires significant budget, time, or knowledge that is currently missing.",
+    "Digging reservoirs or water jars for organic vegetable gardens.",
+    "Emotions directly affect body systems like respiratory and cardiovascular health.",
+    "12 (15 - 4 = 11; 11 + 1 = 12).",
+    "Example: 'Good Health Starts with You and Me' or 'Change Habits, Save Lives'."
+];
+
+/* --------------------------------------------------------------------------
+   LOGIC: Rendering & Handling
+-------------------------------------------------------------------------- */
+
+// GLOBAL VARIABLES to store state
+let studentScore = 0;
+let userMcqAnswers = [];
+let userOpenAnswers = [];
+let currentStudentName = "";
+let currentStudentNumber = "";
+
+function init() {
+    // Render Set 1
+    const s1 = document.getElementById('set1-area');
+    mcqSet.forEach((item, idx) => {
+        let opts = "";
+        item.options.forEach((opt, i) => {
+            opts += `
+            <label class="option-label">
+                <input type="radio" name="mcq_${idx}" value="${i}">
+                ${opt}
+            </label>`;
+        });
+        
+        s1.innerHTML += `
+        <div class="question-card">
+            <div class="q-header">${item.q}</div>
+            <div class="options-grid">${opts}</div>
+            <div class="hint-box">💡 Hint: ${item.hint}</div>
+        </div>`;
+    });
+
+    // Render Set 2
+    const s2 = document.getElementById('set2-area');
+    openSet.forEach((item, idx) => {
+        s2.innerHTML += `
+        <div class="question-card">
+            <div class="q-header">${item.q}</div>
+            <textarea id="open_${idx}" placeholder="Type your answer here..."></textarea>
+            <div class="hint-box">💡 Hint: ${item.hint}</div>
+        </div>`;
+    });
+}
+
+function submitExam() {
+    // 1. Validate Student Details
+    const sNameInput = document.getElementById('studentName');
+    const sNumInput = document.getElementById('studentNumber');
+    
+    if (!sNameInput || !sNumInput) {
+        alert("Error: Student input fields not found.");
+        return;
+    }
+
+    const sName = sNameInput.value.trim();
+    const sNum = sNumInput.value.trim();
+
+    if (sName === "" || sNum === "") {
+        alert("Please enter BOTH your Student Name and Student Number before submitting.");
+        sNameInput.focus();
+        return;
+    }
+
+    // 2. Store in Globals
+    currentStudentName = sName;
+    currentStudentNumber = sNum;
+
+    // 3. Grading Logic
+    studentScore = 0;
+    userMcqAnswers = [];
+    userOpenAnswers = [];
+
+    // Grade MCQs
+    mcqSet.forEach((item, idx) => {
+        const sel = document.querySelector(`input[name="mcq_${idx}"]:checked`);
+        let val = -1;
+        if (sel) {
+            val = parseInt(sel.value);
+            if (val === item.correct) studentScore++;
+        }
+        userMcqAnswers.push(val);
+    });
+
+    // Capture Open Answers
+    openSet.forEach((item, idx) => {
+        const el = document.getElementById(`open_${idx}`);
+        const txt = el ? el.value : "";
+        userOpenAnswers.push(txt);
+    });
+
+    // 4. UI Updates
+    const form = document.getElementById('examForm');
+    const results = document.getElementById('results-panel');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+
+    if (form && results && scoreDisplay) {
+        form.style.display = 'none';
+        results.style.display = 'block';
+        scoreDisplay.innerText = `${studentScore} / 25`;
+        window.scrollTo(0,0);
+    } else {
+        alert("Error: Could not update UI. Please refresh.");
+    }
+}
+
+/* --------------------------------------------------------------------------
+   DOCX GENERATION LOGIC
+-------------------------------------------------------------------------- */
+
+function generateDocBlob(htmlContent, filename) {
+    const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' 
+        xmlns:w='urn:schemas-microsoft-com:office:word' 
+        xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Export HTML to Word Document</title>
+        <style>
+            body { font-family: 'Times New Roman', serif; font-size:12pt; }
+            table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+            th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+            th { background-color: #f2f2f2; }
+            h1, h2 { color: #2E8B57; }
+        </style>
+        </head><body>`;
+    
+    const footer = "</body></html>";
+    const sourceHTML = header + htmlContent + footer;
+    const blob = new Blob(['\ufeff', sourceHTML], { type: 'application/msword' });
+    
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+function downloadAnswerSheet() {
+    // Use safe global variables
+    const safeName = currentStudentName.replace(/[^a-zA-Z0-9 ]/g, "").replace(/\s+/g, "_");
+    const safeNum = currentStudentNumber.replace(/[^a-zA-Z0-9]/g, "");
+
+    let html = `
+        <h1 style="text-align:center;">Student Answer Sheet</h1>
+        <p><strong>Subject:</strong> Community Health Action Blueprint</p>
+        <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+        <p><strong>Student Name:</strong> ${currentStudentName}</p>
+        <p><strong>Student Number:</strong> ${currentStudentNumber}</p>
+        <hr/>
+        <h2>Set 1: Multiple Choice Answers</h2>
+        <table>
+            <tr><th>Q#</th><th>Selected Answer</th></tr>
+            ${userMcqAnswers.map((ans, i) => {
+                const letter = ans === -1 ? "No Answer" : ["A","B","C","D"][ans];
+                return `<tr><td>${i+1}</td><td>${letter}</td></tr>`;
+            }).join('')}
+        </table>
+        
+        <h2>Set 2: Open-Ended Answers</h2>
+        ${userOpenAnswers.map((ans, i) => {
+            return `<p><strong>Q.${i+1} ${openSet[i].q}</strong><br/>
+            <em>Answer:</em> ${ans || "(No answer provided)"}</p>`;
+        }).join('')}
+    `;
+    
+    generateDocBlob(html, `AnswerSheet_${safeName}_${safeNum}.doc`);
+}
+
+function downloadGradingReport() {
+    const safeName = currentStudentName.replace(/[^a-zA-Z0-9 ]/g, "").replace(/\s+/g, "_");
+    
+    let html = `
+        <h1 style="text-align:center;">Detailed Grading Report</h1>
+        <p><strong>Student Name:</strong> ${currentStudentName}</p>
+        <p><strong>Student Number:</strong> ${currentStudentNumber}</p>
+        <h2 style="text-align:center;">MCQ Score: ${studentScore} / 25</h2>
+        <hr/>
+        
+        <h3>Set 1 Analysis (Auto-Graded)</h3>
+        <table>
+            <tr><th>Q#</th><th>Your Answer</th><th>Correct Answer</th><th>Status</th></tr>
+            ${userMcqAnswers.map((ans, i) => {
+                const userLetter = ans === -1 ? "-" : ["A","B","C","D"][ans];
+                const correctLetter = ["A","B","C","D"][mcqSet[i].correct];
+                const status = ans === mcqSet[i].correct ? 
+                    "<span style='color:green; font-weight:bold;'>CORRECT</span>" : 
+                    "<span style='color:red; font-weight:bold;'>WRONG</span>";
+                return `<tr><td>${i+1}</td><td>${userLetter}</td><td>${correctLetter}</td><td>${status}</td></tr>`;
+            }).join('')}
+        </table>
+
+        <h3>Set 2 Model Keys (Self-Review)</h3>
+        <p><em>Compare your answers below with the model keys.</em></p>
+        ${userOpenAnswers.map((ans, i) => {
+            return `<div style="border-bottom:1px solid #ccc; margin-bottom:10px; padding-bottom:10px;">
+                <p><strong>Q${i+1}: ${openSet[i].q}</strong></p>
+                <p style="color:blue;"><strong>Your Answer:</strong> ${ans || "-"}</p>
+                <p style="color:green;"><strong>Correct Model:</strong> ${modelAnswersOpen[i]}</p>
+            </div>`;
+        }).join('')}
+    `;
+
+    generateDocBlob(html, `GradingReport_${safeName}.doc`);
+}
+
+// Start the app
+init();
+</script>
+
+</body>
+</html>
